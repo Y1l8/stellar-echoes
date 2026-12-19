@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-version="1" data-base="https://y1l8.github.io/stellar-echoes/">
+<html lang="zh-CN" data-version="2" data-base="https://y1l8.github.io/stellar-echoes/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,7 +14,7 @@
 <meta property="og:title" content="星海回响 · 送你一片会回应的星海">
 <meta property="og:description" content="轻触点亮六幕星海。长按聚星，松手绽放，还可以隔空画一颗心。">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="./manifest.webmanifest?v=1"><link rel="apple-touch-icon" href="./touch.png"><meta property="og:image" content="https://y1l8.github.io/stellar-echoes/cover.jpg?v=1"><meta property="og:image:alt" content="星鲸跃出蓝色海面"><meta property="og:url" content="https://y1l8.github.io/stellar-echoes/?v=1">
+<link rel="manifest" href="./manifest.webmanifest?v=2"><link rel="apple-touch-icon" href="./touch.png"><meta property="og:image" content="https://y1l8.github.io/stellar-echoes/cover.jpg?v=2"><meta property="og:image:alt" content="星鲸跃出蓝色海面"><meta property="og:url" content="https://y1l8.github.io/stellar-echoes/?v=2">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; img-src 'self' data: blob:; manifest-src 'self'; style-src 'unsafe-inline'; media-src 'self' blob: data:; connect-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <title>星海回响 · 送你一片会回应的星海</title>
@@ -218,6 +218,35 @@ input{letter-spacing:.06em;min-width:0;flex:1;font-size:16px;padding:12px 0;back
 #letter.compact .pair button{padding:7px 5px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
+
+#options h2{margin-bottom:13px}
+#options .optionTitle{display:flex;justify-content:space-between;align-items:baseline;gap:9px;margin:14px 4px 8px;font-size:14px;color:#e6f5ff}
+#responseHint{font-size:12px;color:#a4c0dd;text-align:right;font-weight:400;letter-spacing:0}
+@media(max-height:690px){
+ #options .optionTitle{margin:8px 3px 5px}
+ #options .menu{margin:12px 0 0}
+ #options #renderInfo{margin-bottom:0}
+}
+@media(max-height:615px) {
+ #options.sheet{padding-top:15px;padding-bottom:max(13px,env(safe-area-inset-bottom))}
+ #options .menu{margin-top:7px}
+ #options .menu button{min-height:45px}
+ #options #renderInfo{margin-top:9px;font-size:13px}
+ #options h2{margin-bottom:8px}
+}
+@media(orientation:landscape) and (min-width:530px) and (max-height:555px) {
+ #options.sheet[open]{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:24px;align-items:start;width:min(96vw,724px);padding:14px max(22px,env(safe-area-inset-right)) max(13px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left))}
+ #options h2{grid-area:1/1/2/3;margin:0 0 5px;font-size:20px}
+ #options>.optionTitle{grid-area:2/1}
+ #options>.choice{grid-area:3/1}
+ #options #airTuning{grid-area:4/1}
+ #options #renderInfo{grid-area:5/1;margin-top:10px}
+ #options .menu{grid-area:2/2/6/3;margin:0}
+ #options .menu button{min-height:44px;font-size:15px;gap:11px}
+ #options .menu button:last-child{border-bottom:0}
+ #options .optionTitle{margin:6px 3px 4px}
+ #options .close{top:6px}
+}
 
 /* Floating cover. The scene continues to move under the lettering. */
 #invitation{position:absolute;inset:0;z-index:3;touch-action:manipulation;display:flex;align-items:center;flex-direction:column;pointer-events:auto;background:linear-gradient(180deg,#0007174d,transparent 21%,transparent 62%,#010a21a6 82%,#010816ef);transition:opacity .76s ease,visibility .76s;isolation:isolate;text-align:center}
@@ -452,11 +481,20 @@ body:not([data-ready]) .chrome{visibility:hidden}
 <dialog id="options" class="sheet" aria-labelledby="optsTitle">
  <button class="close" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
  <h2 id="optsTitle">更多</h2>
+ <div class="optionTitle">画质</div>
  <div class="choice" role="group" aria-label="画质">
  <button data-quality="eco" aria-pressed="false">省电</button>
  <button data-quality="auto" aria-pressed="true">自适应</button>
  <button data-quality="fine" aria-pressed="false">高清</button>
  </div>
+ <section id="airTuning" aria-labelledby="responseTitle">
+  <div class="optionTitle" id="responseTitle">隔空手势 <span id="responseHint" aria-live="polite">移动跟手，停下防抖</span></div>
+  <div class="choice" role="group" aria-labelledby="responseTitle">
+   <button data-response="calm" aria-pressed="false">柔和</button>
+   <button data-response="direct" aria-pressed="true">跟手</button>
+   <button data-response="swift" aria-pressed="false">灵敏</button>
+  </div>
+ </section>
  <div class="menu">
  <button id="guide"><svg><use href="#i-help"/></svg>玩法指南</button>
  <button id="reset"><svg><use href="#i-reset"/></svg>视角复位</button>
@@ -506,6 +544,7 @@ body:not([data-ready]) .chrome{visibility:hidden}
    <dt>张开手掌</dt><dd>星团会绽放。接着移动手掌，旋转星群。</dd>
    <dt>伸出食指</dt><dd>隔空画星轨。一笔画心，可以唤出心愿。</dd>
    <dt>比出 V 字</dt><dd>保持半秒切到下一幕。放下手再比一次即可继续。</dd>
+   <dt>跟手程度</dt><dd>点右上角「更多」，在「隔空手势」里选择柔和、跟手或灵敏。</dd>
    <dt>双掌朝前</dt><dd>双手分开时放大，靠近时缩小。</dd>
   </dl>
   <p>让整只手进入前置镜头。识别在本机运行，不上传画面。切到后台会关闭摄像头。</p>
@@ -568,10 +607,24 @@ async function createHands(files){
      }finally{script.remove()}
    }
    let options={baseOptions:{modelAssetBuffer:task,delegate:'CPU'},runningMode:'VIDEO',
-     numHands:2,minHandDetectionConfidence:.48,minHandPresenceConfidence:.46,minTrackingConfidence:.48};
-   return await self.__stellarVision.HandLandmarker.createFromOptions({
+     numHands:1,minHandDetectionConfidence:.48,minHandPresenceConfidence:.46,minTrackingConfidence:.48};
+   const model=await self.__stellarVision.HandLandmarker.createFromOptions({
      wasmLoaderPath:urlOf(loader,'text/javascript'),wasmBinaryPath:urlOf(wasm,'application/wasm')
    },options);
+   let count=1,closed=false;
+   // Share a single model and its WASM heap across both tracking modes.
+   return {
+     async track(frame,time,pair){
+       const desired=pair?2:1;
+       if(count!==desired){
+         await model.setOptions({numHands:desired});
+         count=desired;
+       }
+       if(closed)throw new Error('Tracking stopped');
+       return model.detectForVideo(frame,time);
+     },
+     close(){closed=true;model.close()}
+   };
  }finally{
    if(typeof document!=='undefined'){
      for(const s of document.querySelectorAll('script[src]'))if(urls.includes(s.src))s.remove();
@@ -588,7 +641,7 @@ self.onmessage=async({data})=>{
    if(data.type==='frame'){
      const frame=data.frame;
      try{
-       const result=model.detectForVideo(frame,data.time);
+       const result=await model.track(frame,data.time,data.pair);
        self.postMessage({type:'hands',landmarks:result.landmarks,ratio:frame.width/frame.height,time:data.time});
      }finally{frame.close()}
    }
@@ -3841,7 +3894,7 @@ layout(location=5) in vec4 dstInfo;
 uniform vec2 screen,center,unit,rotation,focus,hover;
 uniform vec4 event; // chapter progression, gathering, time since release, palm opening
 uniform vec4 beat; // time, music level, motion multiplier, hover intensity
-uniform vec2 tint;
+uniform vec3 tint;
 uniform sampler2D nearest;
 uniform float prepass;
 out vec3 light;
@@ -4004,21 +4057,27 @@ void main(){
  t=beat.x;id=float(gl_VertexID);
  vec3 random=r3(id+47.3);
  float r=random.x,f=event.x;
- float morph=smoothstep(0.,1.,sat((f-(r-.5)*.31-.155)/.69));
- float arc=sin(morph*3.14159);
- vec3 ca=srcInk.rgb,cb=dstInk.rgb;
- vec3 pa=animate(src,srcInfo,ca)*unit.x;
- vec3 pb=animate(dst,dstInfo,cb)*unit.y;
- vec3 p=mix(pa,pb,morph);
- float sc=mix(unit.x,unit.y,morph);
- vec3 color=mix(ca,cb,morph);
- float zed=mix(srcInfo.w,dstInfo.w,morph);
- float sz=mix(abs(srcInk.w),abs(dstInk.w),morph);
- float special=mix(srcInk.w,dstInk.w,morph);
+ float morph=1.,arc=0.,sc=unit.y,zed=dstInfo.w,sz=abs(dstInk.w),special=dstInk.w;
+ vec3 color=dstInk.rgb,p=vec3(0.);
+ // The second shape contributes only during a morph. Once fully gathered,
+ // none of the shape-specific animation is visible through the star field.
+ if(event.y<.99995)p=animate(dst,dstInfo,color)*unit.y;
+ if(f<1.){
+   morph=smoothstep(0.,1.,sat((f-(r-.5)*.31-.155)/.69));
+   arc=sin(morph*3.14159);
+   vec3 ca=srcInk.rgb;
+   vec3 pa=animate(src,srcInfo,ca)*unit.x;
+   p=mix(pa,p,morph);
+   sc=mix(unit.x,unit.y,morph);
+   color=mix(ca,color,morph);
+   zed=mix(srcInfo.w,zed,morph);
+   sz=mix(abs(srcInk.w),sz,morph);
+   special=mix(srcInk.w,special,morph);
+ }
  // Individual offsets make a spiral between constellations.
  float theta=TAU*random.y;
  vec3 ray=normalize(vec3(sin(theta),cos(theta),2.*random.z-1.));
- p.xy=rot(arc*(.32+.54*r))*p.xy;
+ if(f<1.)p.xy=rot(arc*(.32+.54*r))*p.xy;
  float stageScale=min(screen.x/1500.,screen.y/940.);
  float focusScale=min(screen.x,screen.y)/940.;
  // Form a six-armed spiral nebula as a real intermediate shape. Its dust has thickness.
@@ -4144,7 +4203,7 @@ void main(){
    p.xy=rot(spiral*(1.14+random.z))*p.xy;
    p=mix(p,core+star,ch);
    color=mix(color,dye*power,ch);
-   gain*=mix(1.,1.42/max(.62,tint.x),ch);
+   gain*=mix(1.,1.42*tint.z/max(.62,tint.x),ch);
    if(age<2.4){
      float x=sat(age/(1.2+.96*r));
      float push=(1.-exp(-x*15.))*sq(1.-x)*1.28;
@@ -4181,10 +4240,12 @@ void main(){
    if(!solid)gl_Position.x=-2.;
    return;
  }
- float nearZ=texture(nearest,xy/screen*vec2(1.,-1.)+vec2(0.,1.)).r;
- float occluded=smoothstep(.009,.027,nearZ-depth)*smoothstep(.35,.44,nearZ);
- float solidAmount=(1.-smoothstep(0.,.3,charge))*smoothstep(.12,1.28,age)*(1.-smoothstep(0.,.73,arc));
- gain*=1.-occluded*solidAmount*(kind==5.?.58:.965);
+ if(prepass>-.5){
+   float nearZ=texture(nearest,xy/screen*vec2(1.,-1.)+vec2(0.,1.)).r;
+   float occluded=smoothstep(.009,.027,nearZ-depth)*smoothstep(.35,.44,nearZ);
+   float solidAmount=(1.-smoothstep(0.,.3,charge))*smoothstep(.12,1.28,age)*(1.-smoothstep(0.,.73,arc));
+   gain*=1.-occluded*solidAmount*(kind==5.?.58:.965);
+ }
  float phase=t*(1.2+3.4*r)+zed*79.;
  float twinkle=.73+.27*sin(phase)+1.06*pow(.5+.5*cos(phase*1.29),11.);
  float flare=special<0. ? 1.:0.;
@@ -4223,11 +4284,13 @@ const flaresVS=`#version 300 es
 precision highp float;
 layout(location=0) in vec4 xySize;
 layout(location=1) in vec4 rgb;
-uniform float clock;
+uniform float clock,pan;
 out vec3 light;
 out float mode;
 void main(){
- gl_Position=vec4(xySize.xy*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
+ vec2 uv=xySize.xy;
+ if(rgb.w>0.)uv.x+=.002*pan*mod(rgb.w,2.);
+ gl_Position=vec4(uv*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
  mode=xySize.w;
  gl_PointSize=xySize.z;
  light=rgb.xyz;
@@ -4240,8 +4303,16 @@ in vec2 uv;
 out vec4 frag;
 uniform sampler2D image;
 uniform vec2 stepXY;
+uniform float fast;
 vec3 get(float x,float y){return texture(image,uv+vec2(x,y)*stepXY).rgb;}
 void main(){
+ // Use five bilinear taps during camera tracking. The weights sum to one.
+ if(fast>.5){
+   vec3 light=get(0.,0.)*.25;
+   light+=(get(1.2,1.2)+get(-1.2,-1.2)+get(1.2,-1.2)+get(-1.2,1.2))*.1875;
+   frag=vec4(light,1.);
+   return;
+ }
  vec3 c=get(0.,0.)*.125;
  c+=(get(2.,2.)+get(-2.,-2.)+get(2.,-2.)+get(-2.,2.))*.03125;
  c+=(get(2.,0.)+get(-2.,0.)+get(0.,2.)+get(0.,-2.))*.0625;
@@ -4278,6 +4349,8 @@ vec3 lum(vec2 p){
 vec3 water(vec2 q,float d,float tm){
  // Horizon-space wave field. Sample several frequencies of reflected light according to roughness.
  float aspect=screen.x/screen.y;
+ float limit=.237+.041*smoothstep(.64,1.4,aspect);
+ if(d>=limit)return vec3(.002,.024,.078);
  float s=.12+d*1.1;
  vec2 p=vec2((q.x-.5)*aspect,1.)/s;
  float t=tm*.49;
@@ -4302,7 +4375,7 @@ vec3 water(vec2 q,float d,float tm){
  sea*=.86+.18*a+.39*rr;
  sea+=edge*(ref*(.16+.51*line+.98*flare)+spec*(.28*line+1.85*flare));
  sea+=pow(sat(1.-d*.98),4.)*palette*exp(-d*107.)*.074;
- float fade=1.-smoothstep(.06,.237+.041*smoothstep(.64,1.4,aspect),d);
+ float fade=1.-smoothstep(.06,limit,d);
  return mix(vec3(.002,.024,.078),sea,fade);
 }
 void main(){
@@ -4375,6 +4448,14 @@ class SkyFX{
  }
  streak(x,y,t,glow=1){
    let last=this.trail[this.trail.length-1];
+   // Move the leading star at display speed without duplicating an entire
+   // spray of dust for every predicted point on a high refresh display.
+   if(last&&(glow===1.5||glow===.4)&&last[3]===glow){
+     const prior=this.trail[this.trail.length-2];
+     if(prior&&t-prior[2]<.046&&hypot(prior[0]-x,prior[1]-y)<.04){
+       last[0]=x;last[1]=y;last[2]=t;return;
+     }
+   }
    if(!last||hypot(last[0]-x,last[1]-y)>.001||t-last[2]>.056)this.trail.push([x,y,t,glow]);
    if(this.trail.length>210)this.trail.shift();
  }
@@ -4389,10 +4470,19 @@ class SkyFX{
    this.bursts.push({x,y,t,size,pts});
    if(this.bursts.length>5)this.bursts.shift();
  }
- step(w,h,sea,tm,now,dx){
+ step(w,h,sea,tm,now,dx,gpu=false){
    this.size=clamp((min(h,w*1.1)/941)**.77,.53,2.45);
    this.num=0;
-   for(const [x,y,d,m,k,l,f] of this.stars)this.add(x+.002*dx*(f%2),y*sea*.962,d,m,k,l,f);
+   // Static stars stay in the GPU buffer. Only the dynamic suffix changes.
+   this.unchanged=gpu&&this.starW===w&&this.starH===h;
+   if(this.unchanged)this.num=this.stars.length;
+   else{
+     for(let i=0;i<this.stars.length;i++){
+       const q=this.stars[i];
+       this.add(q[0]+(gpu?0:.002*dx*(q[6]%2)),q[1]*sea*.962,q[2],q[3],q[4],q[5],q[6]);
+     }
+     if(gpu){this.starW=w;this.starH=h}
+   }
    if(!reduced){
      for(let j=0;j<4;j++){
        let t=(tm*(j%2?.14:.174)+j*.263+.074)%1;
@@ -4409,7 +4499,12 @@ class SkyFX{
      }
    }
    let ref=min(w,h)/940;
-   this.trail=this.trail.filter(q=>now-q[2]<(q[3]>1.42?3.46:1.32));
+   let keep=0;
+   for(let i=0;i<this.trail.length;i++){
+     const point=this.trail[i];
+     if(now-point[2]<(point[3]>1.42?3.46:1.32))this.trail[keep++]=point;
+   }
+   this.trail.length=keep;
    for(let i=0;i<this.trail.length;i++){
      let [x,y,t,k]=this.trail[i],age=now-t;
      const writing=k>1.42;
@@ -4423,8 +4518,9 @@ class SkyFX{
            1.72+life*(writing?3.45:2),0,j%4?ice:honey,life*life*k*(writing?1.04:.73));
        }
      }
+     const spread=age**1.2*.19;
      for(let j=0;j<17;j++){
-       let a=t*628+j*37.5,v=(10+470*abs(sin(a*.127)))*age**1.2*.19;
+       let a=t*628+j*37.5,v=(10+470*abs(sin(a*.127)))*spread;
        this.add(x+v*cos(a)*ref/w,y+(v*sin(a)+age*age*26)*ref/h,1.28+2.56*life,0,j%3?azure:honey,.62*k*life*life);
      }
      if(i===this.trail.length-1){
@@ -4432,7 +4528,7 @@ class SkyFX{
        this.add(x,y,92,2,blue,k*.27*life**4);
      }
    }
-   this.bursts=this.bursts.filter(b=>now-b.t<2.08);
+   while(this.bursts.length&&now-this.bursts[0].t>=2.08)this.bursts.shift();
    for(let b of this.bursts){
      let a=now-b.t;
      for(const [dx,dy,col,s,dt,p] of b.pts){
@@ -4551,7 +4647,8 @@ class Ocean{
    const gl=this.gl;gl.bindFramebuffer(gl.FRAMEBUFFER,b?b.fb:null);
    gl.viewport(0,0,b?b.w:this.w,b?b.h:this.h);
  }
- draw(s){
+ draw(s,share=1,fast=false){
+   const count=this.drawCount=clamp(Math.round(COUNT*share),1,COUNT);
    let {gl,w,h,cloud,blur,stars,final,fx,buffers,a,b}=this;
    let tall=clamp((1.21-w/h)*1.65),sea=mix(.652,.595,tall),pivot=mix(.397,.366,tall);
    let portrait=1-smooth(.53,1.14,w/h);
@@ -4559,10 +4656,12 @@ class Ocean{
    let scale=i=>min(w/mix(dimensions[i][0],mobileSpan[i],portrait),h*(.573-tall*.023)/dimensions[i][1])*s.zoom;
    const sa=scale(a),sb=scale(b);
    this.target(buffers[0]);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);
-   let n=fx.step(w,h,sea,s.time,s.now,s.yaw);
-   stars.use();stars.uniform('clock',s.time);
+   let n=fx.step(w,h,sea,s.time,s.now,s.yaw,true);
+   stars.use();stars.uniform('clock',s.time);stars.uniform('pan',s.yaw);
    gl.bindVertexArray(this.fxVao);gl.bindBuffer(gl.ARRAY_BUFFER,this.fxBuf);
-   gl.bufferSubData(gl.ARRAY_BUFFER,0,fx.dict,0,n*8);gl.drawArrays(gl.POINTS,0,n);
+   const offset=fx.unchanged?fx.stars.length:0;
+   if(n>offset)gl.bufferSubData(gl.ARRAY_BUFFER,offset*32,fx.dict,offset*8,(n-offset)*8);
+   gl.drawArrays(gl.POINTS,0,n);
    cloud.use();
    cloud.uniform('screen',w,h);cloud.uniform('center',w*.5,h*pivot);
    cloud.uniform('unit',sa,sb);cloud.uniform('rotation',s.yaw,s.pitch);
@@ -4570,21 +4669,22 @@ class Ocean{
    cloud.uniform('focus',s.fx*w,s.fy*h);cloud.uniform('hover',s.hx*w,s.hy*h);
    cloud.uniform('beat',s.time,s.pulse,reduced?.25:1,s.heat);
    // While drawing, lower the constellation only. The live strokes keep full contrast.
-   cloud.uniform('tint',mix(sceneGains[a],sceneGains[b],s.morph)*pow(195000/COUNT,.839)*(1-.79*(s.sketch||0)),b);
+   cloud.uniform('tint',mix(sceneGains[a],sceneGains[b],s.morph)*pow(195000/count,.839)*(1-.79*(s.sketch||0)),b,pow(COUNT/count,.88));
    gl.bindVertexArray(this.vao);
-   this.target(this.mask);gl.clear(gl.COLOR_BUFFER_BIT);
-   if(a===0||a===3||a===4||b===0||b===3||b===4){
+   const shade=s.charge<.3&&s.release>.12&&(a===0||a===3||a===4||b===0||b===3||b===4);
+   if(shade){
+     this.target(this.mask);gl.clear(gl.COLOR_BUFFER_BIT);
      gl.blendEquation(gl.MAX);
      cloud.sampler('nearest',0,this.bg);
      cloud.uniform('prepass',1);
-     gl.drawArrays(gl.POINTS,0,COUNT);
+     gl.drawArrays(gl.POINTS,0,count);
      gl.blendEquation(gl.FUNC_ADD);
    }
    this.target(buffers[0]);
-   cloud.sampler('nearest',0,this.mask.tex);cloud.uniform('prepass',0);
-   gl.drawArrays(gl.POINTS,0,COUNT);
+   cloud.sampler('nearest',0,this.mask.tex);cloud.uniform('prepass',shade?0:-1);
+   gl.drawArrays(gl.POINTS,0,count);
    gl.bindVertexArray(null);gl.disable(gl.BLEND);
-   blur.use();
+   blur.use();blur.uniform('fast',fast?1:0);
    for(let i=1;i<=5;i++){
      const src=buffers[i-1];
      this.target(buffers[i]);blur.sampler('image',0,src.tex);
@@ -4652,7 +4752,9 @@ class CanvasOcean{
      }
    }
  }
- draw(s){
+ draw(s,share=1){
+   const count=this.drawCount=clamp(Math.round(COUNT*share),1,COUNT);
+   const density=pow(COUNT/count,.83);
    const {w,h,points,glow,haze,ctx:c,sky,fx,front,samples:v,rand:rn}=this;
    const a=this.a,b=this.b,A=this.vbos[a],B=this.vbos[b];
    const t=s.time,tall=clamp((1.21-w/h)*1.65),sea=mix(.652,.595,tall),pivot=h*mix(.397,.366,tall);
@@ -4666,7 +4768,7 @@ class CanvasOcean{
    const beat=(.9+s.pulse*.2)*(1-.79*(s.sketch||0)),grip=s.charge>.002,release=s.release<2.2;
    const ga=gains[a]*sa*sa,gb=gains[b]*sb*sb;
    this.black.fill(0xff000000);front.fill(-3000);
-   for(let j=0,i=0,k=0;j<COUNT;j++,i+=STRIDE,k+=8){
+   for(let j=0,i=0,k=0;j<count;j++,i+=STRIDE,k+=8){
      let u=rn[j*3],f=rn[j*3+1],l=rn[j*3+2];
      let q=a===b?1:smooth(u*.29,.71+u*.29,s.morph),arc=q===0||q===1?0:sin(q*PI);
      const d=q<.5?A:B,kind=d[i+3],p=d[i+8],aux=d[i+9],seed=d[i+11];
@@ -4754,10 +4856,10 @@ class CanvasOcean{
        front[ix]=max(front[ix],z);
      }
      v[k]=x;v[k+1]=y;v[k+2]=z;v[k+3]=r;v[k+4]=g;v[k+5]=bl;
-     v[k+6]=lum;v[k+7]=diam<0?max(2,-diam*short*.62):0;
+     v[k+6]=lum*density;v[k+7]=diam<0?max(2,-diam*short*.62):0;
    }
    const shade=s.charge<.02&&s.release>1.2&&s.morph>=.99;
-   for(let k=0;k<v.length;k+=8){
+   for(let k=0;k<count*8;k+=8){
      const x=v[k],y=v[k+1];
      if(x<1||y<1||x>w-2||y>h-2)continue;
      const hidden=shade&&front[(x>>2)+(y>>2)*indexW]>v[k+2]+51;
@@ -5018,10 +5120,24 @@ async function createHands(files){
      }finally{script.remove()}
    }
    let options={baseOptions:{modelAssetBuffer:task,delegate:'CPU'},runningMode:'VIDEO',
-     numHands:2,minHandDetectionConfidence:.48,minHandPresenceConfidence:.46,minTrackingConfidence:.48};
-   return await self.__stellarVision.HandLandmarker.createFromOptions({
+     numHands:1,minHandDetectionConfidence:.48,minHandPresenceConfidence:.46,minTrackingConfidence:.48};
+   const model=await self.__stellarVision.HandLandmarker.createFromOptions({
      wasmLoaderPath:urlOf(loader,'text/javascript'),wasmBinaryPath:urlOf(wasm,'application/wasm')
    },options);
+   let count=1,closed=false;
+   // Share a single model and its WASM heap across both tracking modes.
+   return {
+     async track(frame,time,pair){
+       const desired=pair?2:1;
+       if(count!==desired){
+         await model.setOptions({numHands:desired});
+         count=desired;
+       }
+       if(closed)throw new Error('Tracking stopped');
+       return model.detectForVideo(frame,time);
+     },
+     close(){closed=true;model.close()}
+   };
  }finally{
    if(typeof document!=='undefined'){
      for(const s of document.querySelectorAll('script[src]'))if(urls.includes(s.src))s.remove();
@@ -5123,78 +5239,145 @@ class HeartStroke{
    return false;
  }
 }
+// Profiles are relative to the phone's display. They change only the gesture
+// filter and the animation response, never the camera permissions or zoom limits.
+const responseProfiles={
+ calm: {still:99,motion:31,lead:12,follow:30,turn:23,gather:10,span:3.55,gap:36},
+ direct:{still:78,motion:15,lead:42,follow:62,turn:45,gather:15,span:3.9,gap:19},
+ swift: {still:63,motion:9, lead:55,follow:88,turn:68,gather:20,span:4.35,gap:14}
+};
+let response=responseProfiles.direct;
 class PoseInterpreter{
  constructor(actions){
    this.actions=actions;this.stroke=new HeartStroke();this.reset();
  }
  reset(){
    this.stroke.clear();this.candidate=this.kind='';this.since=0;this.lastSeen=-1e8;this.lastTime=0;
-   this.nextAllowed=true;this.vLeave=0;this.zoomBase=null;
-   this.x=this.y=.5;this.hold=false;this.x0=.5;this.litAt=-1e6;
+   this.nextAllowed=true;this.vLeave=0;this.zoomBase=null;this.lost=false;
+   this.x=this.y=.5;this.vx=this.vy=0;this.hold=false;this.x0=.5;this.litAt=this.releasedAt=-1e6;
+   this.samples=0;this.period=43;this.stamp=-1e8;this.cost=22;this.stroke.after=0;
  }
  end(quiet=false){
    this.stroke.clear();if(this.hold)this.actions.release(quiet);
    this.actions.palm(false);this.hold=false;this.kind='';this.candidate='';
-   this.zoomBase=null;this.nextAllowed=true;this.vLeave=0;this.lastSeen=-1e8;
+   this.zoomBase=null;this.vLeave=0;this.lastSeen=-1e8;this.samples=0;
+   this.vx=this.vy=0;this.lost=false;this.stamp=-1e8;
+ }
+ get stale(){return clamp(max(this.period*3.3,this.cost*2.6+this.period),174,510)}
+ // Slow the filter at rest, then open it as soon as the center actually moves.
+ // Derive velocity in screen units/ms. No prediction enters pose recognition.
+ position(x,y,dt,reset){
+   if(reset){this.x=x;this.y=y;this.vx=this.vy=0;return}
+   let dx=x-this.x,dy=y-this.y;
+   const dist=hypot(dx,dy);
+   const motion=smooth(.002,.012+.00019*dt,dist);
+   const filter=(1-exp(-dt/mix(response.still,response.motion,motion)))*mix(.29,1,motion);
+   dx*=filter;dy*=filter;this.x+=dx;this.y+=dy;
+   const ax=dx/dt,ay=dy/dt;
+   // Stop forecasting on a reversal or noisy one-frame landmark jump.
+   if(dist>.146||ax*this.vx+ay*this.vy<0||motion<.04){
+     this.vx=this.vy=0;return;
+   }
+   const a=1-exp(-dt/23);
+   this.vx=mix(this.vx,ax*motion,a);this.vy=mix(this.vy,ay*motion,a);
+ }
+ // Called on every display tick, independently of the camera frame rate.
+ follow(now){
+   const elapsed=now-this.lastSeen;
+   if(elapsed>this.stale){
+     if(this.kind||this.candidate)this.end(true);
+     if(now-this.lastTime>415)this.nextAllowed=true;
+     return;
+   }
+   const k=this.kind,A=this.actions;
+   if(!k||this.lost||k!==this.candidate||k==='v'||k==='move'||k==='dual')return;
+   if(k==='point'&&this.lastSeen-this.litAt<2900)return;
+   const speed=hypot(this.vx,this.vy);
+   // Shorter horizons for the unsmoothed fingertip. Limit extrapolation
+   // in both space and time so a sudden change of direction has no long tail.
+   const reach=k==='point'?.52:k==='palm'?.94:.72;
+   const lead=min(response.lead*reach,max(0,elapsed+5)*reach,.024/max(.00001,speed))*
+     (1-smooth(max(75,this.period*1.6),this.stale,elapsed));
+   const x=clamp(this.x+this.vx*lead,.045,.955),y=clamp(this.y+this.vy*lead,.078,.87);
+   if(this.hold){A.focus(x,y);return}
+   if(k==='palm')A.turn(this.ang0[0]+(x-this.x0)*response.span,this.ang0[1]-(y-this.y0)*1.12);
+   if(this.stamp!==this.lastSeen||abs(x-this.drawX)+abs(y-this.drawY)>.0014){
+     A.trace(x,y,k==='palm'?.4:1.5);
+     this.drawX=x;this.drawY=y;this.stamp=this.lastSeen;
+   }
  }
  step(lms,ratio,now){
-   let A=this.actions;
+   const A=this.actions;
    if(!lms.length){
-     if(now-this.lastSeen>260)this.end(true);
-     return now-this.lastSeen>260?'等待手势':'追踪中';
+     if(now-this.lastSeen>this.stale){
+       if(this.kind||this.candidate)this.end(true);
+       if(now-this.lastTime>380)this.nextAllowed=true;
+       return '等待手势';
+     }
+     this.lost=true;this.vx=this.vy=0;this.samples=0;
+     return '追踪中';
    }
-   let hands=lms.map(lm=>describeHand(lm,ratio,this.kind==='pinch'));
-   hands.sort((a,b)=>b.span-a.span);
-   let h=hands[0],type=h.kind;
-   if(hands.length===2&&hands.every(o=>o.kind==='palm'))type='dual';
-   let dt=clamp(now-this.lastTime,1,150);this.lastTime=now;
-   if(type!==this.candidate){this.candidate=type;this.since=now}
-   let elapsed=now-this.since;
-   let waitTime=type==='palm'?76:type==='dual'?100:type==='move'?170:78;
-   let x=clamp(.5+(h.x-.5)*1.4,.045,.955),y=clamp(.47+(h.y-.5)*1.22,.078,.87);
-   let f=now-this.lastSeen>255?1:1-exp(-dt/(type==='point'?35:62));
-   this.x=mix(this.x,x,f);this.y=mix(this.y,y,f);this.lastSeen=now;
+   let h=describeHand(lms[0],ratio,this.kind==='pinch'),other=null;
+   if(lms.length>1){
+     other=describeHand(lms[1],ratio,this.kind==='pinch');
+     const same=this.kind&&h.kind===this.kind&&other.kind===this.kind;
+     const nearer=abs(other.x-this.handX)+abs(other.y-this.handY)<abs(h.x-this.handX)+abs(h.y-this.handY);
+     if(same?nearer:other.span>h.span)[h,other]=[other,h];
+   }
+   const type=other?.kind==='palm'&&h.kind==='palm'?'dual':h.kind;
+   let dt=clamp(now-this.lastTime,8,175);
+   const fresh=now-this.lastSeen>this.stale;
+   if(fresh&&(this.kind||this.candidate))this.end(true);
+   if(now-this.lastTime>415)this.nextAllowed=true;
+   if(!fresh&&!this.lost)this.period=mix(this.period,dt,.19);
+   this.lastTime=this.lastSeen=now;
+   const x=clamp(.5+(h.x-.5)*1.4,.045,.955),y=clamp(.47+(h.y-.5)*1.22,.078,.87);
+   if(this.candidate!==type||!this.samples){
+     this.candidate=type;this.since=now;this.samples=1;
+     this.firstX=x;this.firstY=y;
+     this.vx=this.vy=0;
+   }else this.samples++;
+   const elapsed=now-this.since;
    if(type!=='v'){
      if(!this.vLeave)this.vLeave=now;
      if(now-this.vLeave>=265)this.nextAllowed=true;
    }else this.vLeave=0;
-   if(type!==this.kind&&elapsed>=waitTime){
-     this.kind=type;this.stroke.clear();
+   // A single misclassification never commits a grab, release or scene change.
+   const changed=type!==this.kind;
+   if(changed){
+     const delay=type==='move'?130:type==='dual'?max(27,response.gap):response.gap;
+     if(this.samples<2||elapsed<delay)return '追踪中';
+     this.kind=type;this.stroke.clear();this.stamp=-1e8;
      if(type!=='fist'&&type!=='pinch'&&this.hold){
        this.hold=false;A.release(false);this.releasedAt=now;
      }
-     if(type==='palm'){this.x0=this.x;this.y0=this.y;this.ang0=A.angles()}
+     if(type==='palm'){
+       this.x0=this.firstX;this.y0=this.firstY;this.ang0=A.angles();
+     }
      if(type==='dual')this.zoomBase=null;
    }
-   let k=this.kind;
-   if(k!==type)return '追踪中';
-   A.palm(k==='palm'&&now-(this.releasedAt||-1e6)>490);
-   if(k==='dual'){
-     let d=hypot((hands[0].x-hands[1].x)*ratio,hands[0].y-hands[1].y);
+   this.handX=h.x;this.handY=h.y;
+   this.position(x,y,dt,changed||fresh||this.lost);
+   this.lost=false;
+   A.palm(type==='palm'&&now-this.releasedAt>230);
+   if(type==='dual'){
+     let d=hypot((h.x-other.x)*ratio,h.y-other.y);
      if(!this.zoomBase)this.zoomBase=[max(.065,d),A.zoom()];
-     const scale=this.zoomBase[1]*d/this.zoomBase[0];
-     A.setZoom(scale);
+     let z=this.zoomBase[1]*d/this.zoomBase[0],current=A.zoom();
+     if(abs(z-current)>.006)A.setZoom(mix(current,z,1-exp(-dt/(abs(z-current)>.045?response.motion:response.still))));
      return '缩放 '+Math.round(A.zoom()*100)+'%';
    }
-   if(k==='fist'||k==='pinch'){
+   if(type==='fist'||type==='pinch'){
      if(!this.hold){this.hold=true;A.hold(this.x,this.y)}
-     A.focus(this.x,this.y);
-     return k==='fist'?'握拳 · 聚星':'捏合 · 移动';
+     return type==='fist'?'握拳 · 聚星':'捏合 · 移动';
    }
-   if(k==='v'){
-     if(elapsed>505&&this.nextAllowed){this.nextAllowed=false;A.next()}
+   if(type==='v'){
+     if(elapsed>=460&&this.nextAllowed){this.nextAllowed=false;A.next()}
      return this.nextAllowed?'保持 V 字':'已切换';
    }
-   if(k==='palm'){
-     A.turn(this.ang0[0]+(this.x-this.x0)*3.9,this.ang0[1]-(this.y-this.y0)*1.12);
-     A.trace(this.x,this.y,.4);
-     return '张掌 · 旋转';
-   }
-   if(k==='point'){
-     // Keep the wish at full brightness during its reveal, even if the user
-     // leaves their index finger in the camera's field of view.
+   if(type==='palm')return '张掌 · 旋转';
+   if(type==='point'){
      if(now-this.litAt<2900)return '心愿已点亮';
-     A.trace(this.x,this.y,1.5);
      if(this.stroke.add(this.x,this.y,now)){A.heart();this.litAt=now;return '心愿已点亮'}
      return '食指 · 星轨';
    }
@@ -5208,6 +5391,7 @@ class HandCamera{
    this.video=document.createElement('video');this.video.muted=true;this.video.playsInline=true;
    this.video.setAttribute('webkit-playsinline','');this.video.setAttribute('playsinline','');
    this.video.setAttribute('x5-playsinline','');this.video.setAttribute('muted','');
+   this.tracking=false;this.videoCallback=null;
    this.ctx=$('skeleton').getContext('2d');
    this.setUI(false);
  }
@@ -5252,7 +5436,7 @@ class HandCamera{
    const run=now=>{
      if(token!==this.ticket||!this.active)return;
      this.motion=requestAnimationFrame(run);
-     if(now-at<85||this.video.readyState<2||document.hidden||blocking())return;
+     if(now-at<56||this.video.readyState<2||document.hidden||blocking())return;
      at=now;
      try{
        c.drawImage(this.video,0,0,48,36);
@@ -5273,7 +5457,7 @@ class HandCamera{
        if(n<25||n>650||!mass||grip||pointers.size)return;
        const u=clamp(1-x/mass/47,.06,.94),v=clamp(y/mass/35,.09,.79);
        const continuing=now-last<340;
-       const tx=continuing?mix(prevX,u,.59):u,ty=continuing?mix(prevY,v,.59):v;
+       const tx=continuing?mix(prevX,u,.73):u,ty=continuing?mix(prevY,v,.73):v;
        A.trace(tx,ty,.98);
        if(continuing)A.turn(yRot+(tx-prevX)*2.85,xRot-(ty-prevY)*.92);
        if(n>52&&now-burstAt>1350&&(!continuing||hypot(tx-prevX,ty-prevY)>.035)){
@@ -5291,8 +5475,25 @@ class HandCamera{
    $('tracking').removeAttribute('data-loading');
    $('tracking').style.removeProperty('--progress');
  }
+ cancelFrames(){
+   this.tracking=false;
+   if(ready)hintMode();
+   if(this.videoCallback!=null)this.video.cancelVideoFrameCallback(this.videoCallback);
+   this.videoCallback=null;
+   clearInterval(this.checkFrames);cancelAnimationFrame(this.raf);
+   clearTimeout(this.pending);this.pending=0;
+ }
+ update(now){
+   if(!this.tracking)return;
+   const input=this.interpreter;
+   if(blocking()||pointers.size||grip==='key'){
+     if(input.kind||input.candidate)input.end(true);
+     return;
+   }
+   if(input.kind||input.candidate)input.follow(now);
+ }
  keepMotion(){
-   clearTimeout(this.timeout);clearTimeout(this.watchdog);cancelAnimationFrame(this.raf);
+   clearTimeout(this.timeout);clearTimeout(this.watchdog);this.cancelFrames();
    this.worker?.terminate();this.worker=null;
    if(this.url)URL.revokeObjectURL(this.url);this.url=null;
    this.abort?.abort();this.abort=null;
@@ -5302,12 +5503,13 @@ class HandCamera{
  }
  stop(reason=''){
    ++this.ticket;this.endMotion();this.setUI(false);this.interpreter.end(true);this.interpreter.reset();
-   clearTimeout(this.timeout);clearTimeout(this.watchdog);cancelAnimationFrame(this.raf);
+   clearTimeout(this.timeout);clearTimeout(this.watchdog);this.cancelFrames();
    this.worker?.terminate();this.worker=null;
    try{this.detector?.close()}catch{}this.detector=null;
    if(this.url)URL.revokeObjectURL(this.url);this.url=null;
    if(this.stream)for(let t of this.stream.getTracks()){t.onended=null;t.stop()}
    this.abort?.abort();this.abort=null;this.stream=null;this.video.pause();this.video.srcObject=null;
+   resetBudget();
    if(ready&&!document.hidden&&quality==='auto')fit();
    if(reason)notify(reason,5100);
  }
@@ -5323,14 +5525,14 @@ class HandCamera{
    const current=()=>token===this.ticket;
    const fail=()=>{if(current())this.stop('手势识别未能启动。可改用「手绘星轨」，或在新版 Safari 或 Chrome 中重试。')};
    try{
-     const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'user'},width:{ideal:480},height:{ideal:360},frameRate:{ideal:18,max:24}},audio:false});
+     const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'user'},width:{ideal:480},height:{ideal:360},frameRate:{ideal:30,max:30}},audio:false});
      if(!current()){stream.getTracks().forEach(t=>t.stop());return}
      this.stream=stream;this.video.srcObject=stream;
      stream.getVideoTracks()[0].onended=()=>{if(current())this.stop('摄像头连接已断开')};
      $('pose').textContent='镜头启动中';
      this.timeout=setTimeout(fail,14000);
      await this.video.play();if(!current())return;
-     if(quality==='auto')fit();
+     resetBudget();if(quality==='auto')fit();
      this.motionPreview(token);
      if(!window.WebAssembly||!window.DecompressionStream){this.keepMotion();return}
      clearTimeout(this.timeout);
@@ -5353,28 +5555,87 @@ class HandCamera{
      if(!current()||!this.abort)return;
      $('pose').textContent='启动识别';
      clearTimeout(this.timeout);this.timeout=setTimeout(fail,30000);
-     // Use slower foreground inference if this browser cannot transfer an
-     // ImageBitmap or cannot construct an OffscreenCanvas inside a worker.
-     let busy=false,stamp=-1,prev=-1,legacy=false,mode=0;
+     // Keep one inference in flight. When a frame arrives meanwhile, remember
+     // only its timestamp. Pixels are copied *at submission* from the live video.
+     const video=this.video,pose=$('pose');
+     let busy=false,legacy=false,mode=0,small,canTransfer=true;
+     let latest=-1,sent=-1,started=-1,cost=22,seen=0,painted=-1e8,hadHands=false;
+     let pair=false,openAt=0,pairUntil=0,lastTick=0,sequence=0,stamp=-1;
+     const blocked=()=>document.hidden||blocking()||pointers.size||grip==='key';
+     const status=value=>{if(pose.textContent!==value)pose.textContent=value};
+     const pause=()=>{
+       if(this.interpreter.kind||this.interpreter.candidate)this.interpreter.end(true);
+       status('手势暂停');openAt=0;
+       if(hadHands){this.render([]);hadHands=false}
+     };
      const accept=(landmarks,ratio,time)=>{
        clearTimeout(this.watchdog);busy=false;
-       this.render(landmarks);
-       if(document.querySelector('dialog[open]')){$('pose').textContent='手势暂停';this.interpreter.end(true);return}
-       $('pose').textContent=this.interpreter.step(landmarks,ratio,time);
+       const now=performance.now(),duration=now-started;
+       cost=mix(cost,clamp(duration,4,180),.19);
+       this.interpreter.cost=clamp(max(cost,duration),10,192);
+       if(blocked()){pause();return}
+       if(duration>395){this.interpreter.end(true);status('等待手势');pump();return}
+       const found=landmarks.length>0;
+       if(found)seen=now;
+       if(found!==hadHands||found&&now-painted>=40){
+         this.render(landmarks);painted=now;hadHands=found;
+       }
+       status(this.interpreter.step(landmarks,ratio,time));
+       // Only two open palms can zoom. One tracked hand avoids a second
+       // full palm search on every frame. Hysteresis avoids rebuilding on noise.
+       const kind=this.interpreter.kind;
+       if(kind==='palm'||kind==='dual'){
+         if(!openAt)openAt=now;
+         if(now-openAt>98||kind==='dual'){pair=true;pairUntil=now+435}
+       }else{
+         openAt=0;
+         if(now>pairUntil)pair=false;
+       }
+       pump();
      };
      const readyForFrames=()=>{
-       clearTimeout(this.timeout);this.endMotion();this.render([]);$('pose').textContent='等待手势';
-       cancelAnimationFrame(this.raf);this.raf=requestAnimationFrame(tick);
+       clearTimeout(this.timeout);this.endMotion();this.render([]);status('等待手势');
+       this.cancelFrames();this.interpreter.end(true);
+       busy=false;latest=sent=started=-1;seen=performance.now();stamp=-1;
+       pair=false;openAt=pairUntil=0;hadHands=false;small=null;
+       const run=++sequence;
+       const live=()=>current()&&run===sequence&&this.tracking;
+       this.tracking=true;hintMode();
+       const poll=()=>{
+         if(!live())return;
+         this.raf=requestAnimationFrame(poll);
+         if(video.readyState>=2&&stamp!==video.currentTime){
+           stamp=video.currentTime;
+           newFrame(performance.now());
+         }
+       };
+       const timed=(t,meta)=>{
+         if(!live())return;
+         this.videoCallback=video.requestVideoFrameCallback(timed);
+         const now=performance.now();
+         lastTick=now;
+         newFrame(clamp(meta?.presentationTime||now,now-54,now));
+       };
+       if(typeof video.requestVideoFrameCallback==='function'&&typeof video.cancelVideoFrameCallback==='function'){
+         lastTick=performance.now();
+         this.videoCallback=video.requestVideoFrameCallback(timed);
+         // A few embedded browsers stop dispatching video callbacks when
+         // the camera element is offscreen. Fall back without losing the stream.
+         this.checkFrames=setInterval(()=>{
+           if(!live()||document.hidden||performance.now()-lastTick<465)return;
+           clearInterval(this.checkFrames);video.cancelVideoFrameCallback(this.videoCallback);
+           this.videoCallback=null;this.raf=requestAnimationFrame(poll);
+         },475);
+       }else this.raf=requestAnimationFrame(poll);
        notify('伸出食指画星轨，握拳聚星，张开手掌绽放',3300);
      };
-     let small;
      const fallback=async()=>{
        if(!current()||legacy)return;
-       legacy=true;++mode;busy=false;
-       cancelAnimationFrame(this.raf);clearTimeout(this.watchdog);
+       legacy=true;++mode;++sequence;busy=false;
+       this.cancelFrames();clearTimeout(this.watchdog);this.interpreter.end(true);
        this.worker?.terminate();this.worker=null;
        if(this.url)URL.revokeObjectURL(this.url);this.url=null;
-       $('pose').textContent='兼容模式启动中';
+       status('兼容模式启动中');
        clearTimeout(this.timeout);this.timeout=setTimeout(fail,45000);
        try{
          if(this.initializing)await this.initializing.catch(()=>{});
@@ -5386,42 +5647,64 @@ class HandCamera{
          try{detector=await job}finally{if(this.initializing===job)this.initializing=null}
          if(!current()){detector.close();return}
          this.detector=detector;
-         const tmp=document.createElement('canvas');small=tmp.getContext('2d',{alpha:false});
          readyForFrames();
        }catch(err){if(current()){console.warn('Hand tracker:',err.message);this.keepMotion()}}
      };
-     const tick=async(now)=>{
-       if(!current())return;
-       this.raf=requestAnimationFrame(tick);
-       const video=this.video;
-       if(document.hidden||blocking()){this.interpreter.end(true);$('pose').textContent='手势暂停';return}
-       if(busy||now-prev<(legacy?84:lowSpec?76:56)||video.readyState<2||stamp===video.currentTime)return;
-       busy=true;prev=now;stamp=video.currentTime;
+     const newFrame=now=>{
+       if(!current()||!this.tracking||now<=latest)return;
+       if(blocked()){pause();return}
+       latest=now;pump();
+     };
+     const pump=()=>{
+       if(!current()||!this.tracking||busy||latest<=sent||video.readyState<2)return;
+       if(blocked()){pause();return}
+       const now=performance.now();
+       // A synchronous decoder leaves time for the next animation and input.
+       // A separate worker can run at camera speed unless the phone is busy.
+       const interval=legacy?clamp(cost*2.6,56,165):
+         now-seen>1200?61:quality==='eco'?46:lowSpec?36:30;
+       const wait=started+interval-now;
+       if(wait>1.5){
+         if(!this.pending)this.pending=setTimeout(()=>{this.pending=0;pump()},wait);
+         return;
+       }
+       if(now-latest>100){sent=latest;return}
+       if(this.pending){clearTimeout(this.pending);this.pending=0}
+       busy=true;sent=latest;started=now;
+       submit(sent);
+     };
+     const submit=async time=>{
        const n=mode;
        try{
-         if(legacy){
-           const ratio=video.videoWidth/video.videoHeight;
-           const w=Math.round(352*min(1,ratio)),h=Math.round(352*min(1,1/ratio));
-           if(!w||!h){busy=false;return}
-           if(small.canvas.width!==w||small.canvas.height!==h){small.canvas.width=w;small.canvas.height=h}
-           small.drawImage(video,0,0,w,h);
-           // Let the submitted graphics frame present before synchronous inference.
-           await new Promise(resolve=>setTimeout(resolve,1));
-           if(!current()||!this.detector)return;
-           const result=this.detector.detectForVideo(small.canvas,now);
-           accept(result.landmarks,ratio,now);return;
-         }
-         // Transfer an upright, small canvas instead of a platform camera texture.
-         if(!small)small=document.createElement('canvas').getContext('2d',{alpha:false});
-         const ratio=video.videoWidth/video.videoHeight,edge=lowSpec?320:400;
+         // A small upright frame avoids platform-specific texture rotation.
+         const ratio=video.videoWidth/video.videoHeight;
+         const edge=legacy||lowSpec?320:368;
          const w=Math.round(edge*min(1,ratio)),h=Math.round(edge*min(1,1/ratio));
          if(!w||!h){busy=false;return}
+         if(!small){
+           if(!legacy&&canTransfer&&typeof OffscreenCanvas.prototype.transferToImageBitmap==='function'){
+             try{small=new OffscreenCanvas(w,h).getContext('2d',{alpha:false})}catch{}
+           }
+           if(!small)small=document.createElement('canvas').getContext('2d',{alpha:false});
+         }
          if(small.canvas.width!==w||small.canvas.height!==h){small.canvas.width=w;small.canvas.height=h}
          small.drawImage(video,0,0,w,h);
-         let im=await createImageBitmap(small.canvas);
+         if(legacy){
+           // Run blocking inference outside the animation callback.
+           await new Promise(resolve=>setTimeout(resolve,1));
+           if(!current()||!this.detector)return;
+           const result=await this.detector.track(small.canvas,time,pair);
+           if(current()&&mode===n)accept(result.landmarks,ratio,time);
+           return;
+         }
+         let im;
+         if(small.canvas.transferToImageBitmap){
+           try{im=small.canvas.transferToImageBitmap()}
+           catch{canTransfer=false;small=null;busy=false;return}
+         }else im=await createImageBitmap(small.canvas);
          if(!current()||mode!==n){im.close();return}
-         try{this.worker.postMessage({type:'frame',frame:im,time:now},[im])}catch(e){im.close();throw e}
-         this.watchdog=setTimeout(fallback,10500);
+         try{this.worker.postMessage({type:'frame',frame:im,time,pair},[im])}catch(e){im.close();throw e}
+         this.watchdog=setTimeout(fallback,8500);
        }catch(e){if(current()&&mode===n){if(legacy)fail();else fallback()}}
      };
      if(!window.Worker||!window.OffscreenCanvas||!window.createImageBitmap)return fallback();
@@ -5618,7 +5901,8 @@ let ink=false,quality='auto',cancelContacts=()=>{},lastViewport=0;
 function hintMode(){
  $('hints').classList.toggle('with-edit',!ink&&active===5);
  $('edit').hidden=ink||active!==5;$('hint').hidden=!ink&&active===5;
- $('hint').innerHTML=ink?'一笔画心<em>·</em>回到起点点亮心愿':mouseHint;
+ $('hint').innerHTML=ink?'一笔画心<em>·</em>回到起点点亮心愿':
+   cam?.tracking?'握拳聚星<em>·</em>张掌绽放<em>·</em>食指画心':mouseHint;
  canvas.setAttribute('aria-label',names[active]+(ink?'，划动书写星轨，一笔画心点亮心愿':'，单指拖动，双指缩放，长按聚星，松开绽放'));
 }
 function setInk(on){
@@ -5635,6 +5919,7 @@ function chooseQuality(q){
  if(!['auto','eco','fine'].includes(q))q='auto';
  if(recording&&q!==quality){notify('请在录像结束后调整画质');return}
  quality=art?.soft?'eco':q;
+ resetBudget();
  document.querySelectorAll('[data-quality]').forEach(b=>{
    pressed(b,b.dataset.quality===quality);b.disabled=!!art?.soft;
  });
@@ -5648,9 +5933,27 @@ function chooseQuality(q){
  }else COUNT=count;
  $('renderInfo').textContent=art?.soft?'当前使用轻量画面，仍可聚星、旋转和书写心愿。':
    quality==='fine'?'高清保留全部粒子。若手机发热或卡顿，请用自适应或省电。':
-   quality==='eco'?'省电模式降低粒子数和帧率，适合长时间观看。':'根据手机运行速度调整画质。手势识别在本机完成。';
+   quality==='eco'?'省电模式降低粒子数和帧率，适合长时间观看。':'按手机性能调节画质，手势在本机识别。';
+}
+function configureResponse(){
+ $('airTuning').hidden=touchOnly;
+ if(touchOnly)return;
+ const choices=Array.from(document.querySelectorAll('[data-response]'));
+ const captions={calm:'手有点抖时更稳',direct:'移动跟手，停下防抖',swift:'轻轻一动，星光就跟上'};
+ function select(name,save){
+   if(!choices.some(el=>el.dataset.response===name))name='direct';
+   response=responseProfiles[name];
+   for(const btn of choices)pressed(btn,btn.dataset.response===name);
+   $('responseHint').textContent=captions[name];
+   if(save)try{localStorage.setItem('stellar.mobile.response',name)}catch{}
+ }
+ for(const btn of choices)btn.onclick=()=>select(btn.dataset.response,true);
+ let pref;
+ try{pref=localStorage.getItem('stellar.mobile.response')}catch{}
+ select(pref,false);
 }
 function configureMenus(){
+ configureResponse();
  const options=$('options'),openOptions=()=>{pop(false);options.showModal()};
  $('more').onclick=openOptions;
  const online=!!$('model').dataset.src;
@@ -5739,7 +6042,6 @@ function bindChapterSwipe(){
  },true);
  nav.addEventListener('pointercancel',()=>{swipe=null});
 }
-
 
 // The public link contains only the chosen scene. A greeting is an opt-in
 // fragment, never part of a network request made by this app.
@@ -6117,6 +6419,46 @@ let yRot=0,xRot=0,zoom=1,manualUntil=0,openPalm=false;
 let grip='',focusX=.5,focusY=.4,hot=0,transitionStart=-10,transitionSeconds=1.82;
 let recording=null,streamOut=null,geometryJob=null,resolution=1,degrade=1,raf=0;
 let ready=false,previous=0,stepMs=[],lastScale=0;
+let loadLevel=0,stableWindows=0,pointShare=1,handRelease=-1;
+function resetBudget(){
+ loadLevel=stableWindows=0;degrade=1;
+ pointShare=cam?.active&&quality==='auto'?(lowSpec?.74:.84):1;
+ stepMs.length=0;lastScale=s.now;
+}
+// All particle lists were shuffled once at build time. A prefix samples the
+// whole figure. Change only the draw count on a busy phone, without reloading
+// its mesh, and recover quality slowly when the load has passed.
+function monitorFrame(seconds){
+ if(quality!=='auto'||recording||reduced||blocking()||seconds>.3||s.now-lastScale<.46)return;
+ stepMs.push(seconds);
+ if(stepMs.length<32)return;
+ let total=0,late=0;
+ for(const delta of stepMs){total+=delta;if(delta>.038)late++}
+ const mean=total/stepMs.length;
+ stepMs.length=0;lastScale=s.now;
+ const old=loadLevel;
+ if(mean>.024||late>=4){
+   stableWindows=0;
+   loadLevel=min(4,loadLevel+(mean>.044?2:1));
+ }else if(mean<.0193&&late<=1){
+   if(++stableWindows>=4){stableWindows=0;loadLevel=max(0,loadLevel-1)}
+ }else stableWindows=0;
+ if(loadLevel!==old){
+   let scale=[1,1,.895,.785,.69][loadLevel];
+   if(scale!==degrade){degrade=scale;fit()}
+ }
+}
+function present(dt){
+ const camera=cam?.active&&!recording;
+ let aim=1;
+ if(camera&&quality==='auto'){
+   aim=(lowSpec?.74:.84)*[1,.83,.72,.64,.57][loadLevel];
+   if(s.charge>.3||s.release<.35||s.morph<1)aim*=.87;
+ }else if(camera&&art.soft)aim=.67;
+ pointShare=approach(pointShare,aim,aim<pointShare?11:4,dt);
+ if(abs(pointShare-aim)<.001)pointShare=aim;
+ art.draw(s,recording||quality==='fine'?1:pointShare,camera&&quality!=='fine');
+}
 const pointers=new Map();
 const blocking=()=>welcoming||panels.some(d=>d.open);
 const approach=(x,y,k,dt)=>mix(x,y,1-exp(-k*dt));
@@ -6218,6 +6560,7 @@ function hold(source,x,y){
 function release(source,quietly=false){
  if(grip!==source)return;
  grip='';
+ if(source==='hand')handRelease=s.now;
  if(quietly){s.release=12;return}
  if(s.charge>.13){s.release=0;sparkAt(s.fx,s.fy,true)}
  else sparkAt(s.fx,s.fy,false);
@@ -6248,9 +6591,12 @@ function advance(dt){
    if(id!==art.b)transition(id);
  }
  if(s.morph===1&&art.a!==art.b){art.attach(art.b,art.b);warmUp()}
- s.fx=approach(s.fx,focusX,18,dt);s.fy=approach(s.fy,focusY,18,dt);
- s.charge=approach(s.charge,grip?1:0,grip?4.1:6.3,dt);
- s.open=approach(s.open,openPalm&&!grip?.52:0,5,dt);
+ const guided=cam?.tracking&&!pointers.size&&!blocking();
+ const targetRate=grip==='hand'?response.follow:grip==='pointer'?38:18;
+ s.fx=approach(s.fx,focusX,targetRate,dt);s.fy=approach(s.fy,focusY,targetRate,dt);
+ const gather=grip==='hand'?response.gather:grip==='pointer'?6.7:4.1;
+ s.charge=approach(s.charge,grip?1:0,grip?gather:s.now-handRelease<.55?13:6.3,dt);
+ s.open=approach(s.open,openPalm&&!grip?.52:0,guided?14:5,dt);
  s.release=min(12,s.release+dt);
  hot*=exp(-dt*4.8);s.heat=hot;
  s.sketch=approach(s.sketch||0,ink||(cam?.active&&s.now<s.traceUntil)?1:0,6.4,dt);
@@ -6268,32 +6614,33 @@ function advance(dt){
  let elevation=amount*.41*swing*sin(step*.72);
  const introScale=welcoming&&art.h>art.w?[.975,.90,.99,.94,.932,.953][active]:1;
  const zoomIn=auto&&!reduced?1+.044*sin(PI*clamp(step/12)):introScale;
- s.zoom=approach(s.zoom,zoom*zoomIn,8,dt);
- s.yaw=approach(s.yaw,yRot+drift,10.2,dt);
- s.pitch=approach(s.pitch,xRot+elevation,10.2,dt);
+ const turnRate=guided&&cam.interpreter.kind==='palm'?response.turn:pointers.size?26:10.2;
+ const zoomRate=guided&&cam.interpreter.kind==='dual'?response.turn*.84:pointers.size>1?25:8;
+ s.zoom=approach(s.zoom,zoom*zoomIn,zoomRate,dt);
+ s.yaw=approach(s.yaw,yRot+drift,turnRate,dt);
+ s.pitch=approach(s.pitch,xRot+elevation,turnRate,dt);
 }
 function frame(ts){
  if(!ready||document.hidden)return;
  raf=requestAnimationFrame(frame);
  const elapsed=previous?(ts-previous)*.001:.017;
  const inSheet=!welcoming&&blocking()&&!recording;
- const slow=quality==='eco'||art.soft||reduced&&!grip&&!pointers.size&&!recording||welcoming;
- if(previous&&elapsed<(inSheet?.057:slow?.031:.0153))return;
+ const slow=quality==='eco'||art.soft||reduced&&!grip&&!pointers.size&&!recording&&!cam?.tracking||welcoming;
+ // On a 90 Hz display the old 15 ms gate threw away every other tick.
+ if(previous&&elapsed<(inSheet?.057:slow?.031:.0094))return;
  previous=ts;
- advance(clamp(elapsed,.001,.064));art.draw(s);
+ cam?.update(performance.now());
+ const dt=clamp(elapsed,.001,.064);
+ advance(dt);present(dt);
  if(recording){
    let duration=floor((performance.now()-recording.time)/1000);
-   $('stopRec').querySelector('span').textContent=[floor(duration/60),duration%60].map(n=>String(n).padStart(2,'0')).join(':');
+   if(recording.shown!==duration){
+     recording.shown=duration;
+     $('stopRec').querySelector('span').textContent=[floor(duration/60),duration%60].map(n=>String(n).padStart(2,'0')).join(':');
+   }
    if(duration>=180)stopVideo();
  }
- if(quality==='auto'&&!recording&&!reduced&&!blocking()&&elapsed<.45&&s.now-lastScale>1.65&&degrade>.66){
-   stepMs.push(elapsed);
-   if(stepMs.length>=56){
-     let sorted=stepMs.sort((a,b)=>a-b);let median=sorted[28];
-     if(median>.030){degrade=max(.65,degrade*.84);fit()}
-     stepMs=[];lastScale=s.now;
-   }
- }
+ monitorFrame(elapsed);
 }
 function editWish(){
  if(!ready)return;
