@@ -5495,6 +5495,7 @@ class HandCamera{
  keepMotion(){
    clearTimeout(this.timeout);clearTimeout(this.watchdog);this.cancelFrames();
    this.worker?.terminate();this.worker=null;
+   try{this.detector?.close()}catch{}this.detector=null;
    if(this.url)URL.revokeObjectURL(this.url);this.url=null;
    this.abort?.abort();this.abort=null;
    if(!this.motion||!this.stream)return this.stop('手势组件未能加载。可以使用「手绘星轨」。');
@@ -5559,8 +5560,8 @@ class HandCamera{
      // only its timestamp. Pixels are copied *at submission* from the live video.
      const video=this.video,pose=$('pose');
      let busy=false,legacy=false,mode=0,small,canTransfer=true;
-     let latest=-1,sent=-1,started=-1,cost=22,seen=0,painted=-1e8,hadHands=false;
-     let pair=false,openAt=0,pairUntil=0,lastTick=0,sequence=0,stamp=-1;
+     let latest=-1,sent=-1,started=-1,finished=-100,cost=22,seen=0,painted=-1e8,hadHands=false;
+     let pair=false,openAt=0,pairUntil=0,lastTick=0,sequence=0,stamp=-1,overruns=0;
      const blocked=()=>document.hidden||blocking()||pointers.size||grip==='key';
      const status=value=>{if(pose.textContent!==value)pose.textContent=value};
      const pause=()=>{
@@ -5571,10 +5572,22 @@ class HandCamera{
      const accept=(landmarks,ratio,time)=>{
        clearTimeout(this.watchdog);busy=false;
        const now=performance.now(),duration=now-started;
-       cost=mix(cost,clamp(duration,4,180),.19);
+       finished=now;
+       cost=mix(cost,clamp(duration,4,legacy?max(42,cost*1.45):180),.19);
        this.interpreter.cost=clamp(max(cost,duration),10,192);
        if(blocked()){pause();return}
-       if(duration>395){this.interpreter.end(true);status('等待手势');pump();return}
+       // Discard results that are too old to drive a live pose. Several
+       // consecutive stalls mean the local motion preview is more usable.
+       if(duration>395){
+         this.interpreter.end(true);status('等待手势');
+         if(++overruns>=4){
+           ++sequence;
+           if(!this.motion)this.motionPreview(token);
+           this.keepMotion();return;
+         }
+         pump();return;
+       }
+       overruns=0;
        const found=landmarks.length>0;
        if(found)seen=now;
        if(found!==hadHands||found&&now-painted>=40){
@@ -5596,7 +5609,7 @@ class HandCamera{
      const readyForFrames=()=>{
        clearTimeout(this.timeout);this.endMotion();this.render([]);status('等待手势');
        this.cancelFrames();this.interpreter.end(true);
-       busy=false;latest=sent=started=-1;seen=performance.now();stamp=-1;
+       busy=false;latest=sent=started=-1;seen=performance.now();stamp=-1;overruns=0;
        pair=false;openAt=pairUntil=0;hadHands=false;small=null;
        const run=++sequence;
        const live=()=>current()&&run===sequence&&this.tracking;
@@ -5659,16 +5672,22 @@ class HandCamera{
        if(!current()||!this.tracking||busy||latest<=sent||video.readyState<2)return;
        if(blocked()){pause();return}
        const now=performance.now();
-       // A synchronous decoder leaves time for the next animation and input.
-       // A separate worker can run at camera speed unless the phone is busy.
-       const interval=legacy?clamp(cost*2.6,56,165):
-         now-seen>1200?61:quality==='eco'?46:lowSpec?36:30;
-       const wait=started+interval-now;
+       // The synchronous fallback briefly prioritizes acquiring a new pose
+       // or recovering a lost hand, then returns time to rendering. Keep
+       // a short rendering window between blocking inference calls.
+       let interval=now-seen>1200?61:quality==='eco'?46:lowSpec?36:30;
+       if(legacy){
+         const tracker=this.interpreter;
+         const changing=tracker.lost||tracker.candidate!==tracker.kind;
+         const gap=changing?clamp(cost+12,31,76):clamp(cost*2,48,104);
+         interval=max(gap,now-seen>1200?78:quality==='eco'?62:0);
+       }
+       const wait=max(started+interval-now,legacy?finished+13-now:0);
        if(wait>1.5){
          if(!this.pending)this.pending=setTimeout(()=>{this.pending=0;pump()},wait);
          return;
        }
-       if(now-latest>100){sent=latest;return}
+       if(now-latest>(legacy?62:100)){sent=latest;return}
        if(this.pending){clearTimeout(this.pending);this.pending=0}
        busy=true;sent=latest;started=now;
        submit(sent);
@@ -5690,8 +5709,8 @@ class HandCamera{
          if(small.canvas.width!==w||small.canvas.height!==h){small.canvas.width=w;small.canvas.height=h}
          small.drawImage(video,0,0,w,h);
          if(legacy){
-           // Run blocking inference outside the animation callback.
-           await new Promise(resolve=>setTimeout(resolve,1));
+           // Perform blocking inference after the frame can be submitted.
+           await new Promise(resolve=>setTimeout(resolve,0));
            if(!current()||!this.detector)return;
            const result=await this.detector.track(small.canvas,time,pair);
            if(current()&&mode===n)accept(result.landmarks,ratio,time);
